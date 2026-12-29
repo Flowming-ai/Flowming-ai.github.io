@@ -33,7 +33,7 @@ body {
 main {
   max-width: 60rem;
   margin-inline: auto;
-  padding: clamp(1.75rem, 6vw, 5rem) clamp(1.25rem, 5vw, 2.5rem) clamp(3rem, 8vw, 6rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 5vw, 2.5rem) clamp(3rem, 8vw, 6rem);
 }
 ul { list-style: none; }
 b { font-weight: 600; }
@@ -46,6 +46,11 @@ a {
 }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+nav { display: flex; gap: 1.5rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+nav a { padding-block: 0.35rem; text-decoration-line: none; }
+nav a:hover { text-decoration-line: underline; }
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
 
 /* Two columns throughout: photo, years and dates on the left, text on the right. */
 .intro, .row {
@@ -68,10 +73,12 @@ h1 + p { margin-top: 0.6rem; }
 
 section { margin-top: 3.25rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; margin-bottom: 1.25rem; }
-h3, dt {
+h3, dt, .year {
   font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.45;
+  letter-spacing: 0;
+  margin-bottom: 0;
   color: var(--muted);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -87,7 +94,10 @@ h3, dt {
 dl .row + .row { margin-top: 1.1rem; }
 dd { grid-column: 2; line-height: 1.45; color: var(--muted); }
 dd + dd { margin-top: 1.1rem; }
-dd b { color: var(--ink); }
+dd b, .news dd { color: var(--ink); }
+.news .row + .row { margin-top: 0.6rem; }
+.all { margin-top: 1.5rem; margin-left: calc(var(--side) + var(--gap)); }
+.list { margin-top: 2.25rem; }
 
 @media (max-width: 44rem) {
   .intro { grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: 1.125rem; }
@@ -97,7 +107,8 @@ dd b { color: var(--ink); }
   h1 { font-size: 2rem; }
   .bio { grid-column: 1 / -1; }
   .row { display: block; }
-  h3 { margin-bottom: 0.5rem; }
+  h3, .year { margin-bottom: 0.5rem; }
+  .all { margin-left: 0; }
   section { margin-top: 2.5rem; }
   .links a, .more a { padding-block: 0.35rem; }
 }
